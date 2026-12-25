@@ -27,10 +27,88 @@
 <meta name="twitter:title" content="Prakorn Tuekkhaw — Founder, Tech Your Time">
 <meta name="twitter:description" content="Building software for Thai businesses · สร้างซอฟต์แวร์ให้ธุรกิจไทย">
 <meta name="twitter:image" content="https://prakornthk.github.io/og.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600&family=Noto+Serif+Thai:wght@600;700&display=swap" rel="stylesheet">
 <style>
+/* Self-hosted fonts (Latin + Thai woff2 subsets) — no external font requests */
+@font-face{
+  font-family:'Cormorant Garamond';
+  font-style:normal;
+  font-weight:300 700;
+  font-display:swap;
+  src:url('./fonts/cormorant-garamond-latin.woff2') format('woff2');
+  unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face{
+  font-family:'Cormorant Garamond';
+  font-style:normal;
+  font-weight:300 700;
+  font-display:swap;
+  src:url('./fonts/cormorant-garamond-latin-ext.woff2') format('woff2');
+  unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face{
+  font-family:'Inter';
+  font-style:normal;
+  font-weight:100 900;
+  font-display:swap;
+  src:url('./fonts/inter-latin.woff2') format('woff2');
+  unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face{
+  font-family:'Inter';
+  font-style:normal;
+  font-weight:100 900;
+  font-display:swap;
+  src:url('./fonts/inter-latin-ext.woff2') format('woff2');
+  unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face{
+  font-family:'Noto Sans Thai';
+  font-style:normal;
+  font-weight:100 900;
+  font-display:swap;
+  src:url('./fonts/noto-sans-thai-latin.woff2') format('woff2');
+  unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face{
+  font-family:'Noto Sans Thai';
+  font-style:normal;
+  font-weight:100 900;
+  font-display:swap;
+  src:url('./fonts/noto-sans-thai-latin-ext.woff2') format('woff2');
+  unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face{
+  font-family:'Noto Sans Thai';
+  font-style:normal;
+  font-weight:100 900;
+  font-display:swap;
+  src:url('./fonts/noto-sans-thai-thai.woff2') format('woff2');
+  unicode-range:U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+@font-face{
+  font-family:'Noto Serif Thai';
+  font-style:normal;
+  font-weight:600;
+  font-display:swap;
+  src:url('./fonts/noto-serif-thai-latin.woff2') format('woff2');
+  unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face{
+  font-family:'Noto Serif Thai';
+  font-style:normal;
+  font-weight:600;
+  font-display:swap;
+  src:url('./fonts/noto-serif-thai-latin-ext.woff2') format('woff2');
+  unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face{
+  font-family:'Noto Serif Thai';
+  font-style:normal;
+  font-weight:600;
+  font-display:swap;
+  src:url('./fonts/noto-serif-thai-thai.woff2') format('woff2');
+  unicode-range:U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
 :root{
   --bg-0:#05080f;
   --bg-1:#0a1120;
@@ -60,6 +138,7 @@ body{
   background-attachment:fixed;
   color:var(--ink);
   font-family:var(--font-body);
+  font-synthesis:none;
   font-size:16px;
   line-height:1.5;
   -webkit-font-smoothing:antialiased;
@@ -487,16 +566,6 @@ html[lang="th"] .section-label{letter-spacing:.12em;font-size:.74rem}
             <span class="link-body">
               <span class="link-title">TYT Documents</span>
               <span class="link-sub">docs.quantumatr.com</span>
-            </span>
-            <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
-          </a>
-        </li>
-        <li>
-          <a class="link" href="https://lt-168.com" target="_blank" rel="noopener noreferrer">
-            <span class="link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg></span>
-            <span class="link-body">
-              <span class="link-title">LT168</span>
-              <span class="link-sub">lt-168.com</span>
             </span>
             <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
           </a>
