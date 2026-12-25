@@ -1,0 +1,11 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Tuekkhaw;Prakorn;;;
+FN:Prakorn Tuekkhaw
+ORG:Tech Your Time
+TITLE:Founder
+EMAIL;TYPE=INTERNET,WORK:prakorn.thk@gmail.com
+URL:https://prakornthk.github.io
+URL;TYPE=WORK:https://github.com/prakornthk
+NOTE:Building software for Thai businesses / สร้างซอฟต์แวร์ให้ธุรกิจไทย
+END:VCARD
