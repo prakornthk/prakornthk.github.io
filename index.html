@@ -234,7 +234,7 @@ html[lang="en"] .lang-pill{transform:translate3d(56px,0,0)}
   border-radius:999px;
   cursor:pointer;
   opacity:.86;
-  transition:opacity .15s linear;
+  transition:opacity .15s linear, transform .18s cubic-bezier(.22,1,.36,1);
   -webkit-tap-highlight-color:transparent;
   touch-action:manipulation;
 }
@@ -246,6 +246,7 @@ html[lang="en"] .lang-pill{transform:translate3d(56px,0,0)}
   .lang-toggle button:hover:not([aria-pressed="true"]){color:var(--ink);opacity:1}
 }
 .lang-toggle button:focus-visible{outline:2px solid var(--gold-hi);outline-offset:2px}
+.lang-toggle button:active,.lang-toggle button.is-pressed{transform:scale(.97)}
 
 .identity{
   display:flex;
@@ -597,8 +598,9 @@ html.motion .actions[data-reveal],
 html.motion .group[data-reveal],
 html.motion .qr-block[data-reveal]{--reveal-dur:.3s}
 html.motion [data-reveal].is-revealed{opacity:1;transform:none}
-/* Language label crossfade — 75 ms out + 75 ms in ≈ 150 ms total; opacity only. */
-html.lang-anim [data-th][data-en]{transition:opacity .075s linear}
+/* Language label crossfade — 75 ms out + 75 ms in ≈ 150 ms total; opacity only.
+   transition-delay:0s!important keeps an entrance stagger delay from winning over the fade. */
+html.lang-anim [data-th][data-en]{transition:opacity .075s linear;transition-delay:0s!important}
 html.lang-swap [data-th][data-en]{opacity:0}
 /* App launch veil — first entry per tab only, shown when JS adds html.launch.
    Default is display:none so content is never hidden if JS fails or motion is reduced. */
@@ -945,7 +947,7 @@ html.launch.launch-out .launch-veil{opacity:0;pointer-events:none}
   document.addEventListener('touchstart', function (e) {
     if (!e.touches || e.touches.length !== 1) { clearPress(); return; }
     var target = e.target;
-    var el = target && target.closest ? target.closest('.btn, .link') : null;
+    var el = target && target.closest ? target.closest('.btn, .link, .lang-toggle button') : null;
     if (!el) return;
     pressEl = el;
     pressStart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
@@ -1010,7 +1012,20 @@ html.launch.launch-out .launch-veil{opacity:0;pointer-events:none}
   var STAGGER = 50; // ms between entrance items; 9 items → ≤ ~0.7 s total
 
   function reveal(el, delay) {
-    if (delay > 0) el.style.transitionDelay = delay + 'ms';
+    if (delay > 0) {
+      el.style.transitionDelay = delay + 'ms';
+      var cleanup = function () {
+        el.removeEventListener('transitionend', onEnd);
+        clearTimeout(timer);
+        el.style.transitionDelay = '';
+      };
+      var onEnd = function (e) {
+        if (e.target !== el || e.propertyName !== 'opacity') return;
+        cleanup();
+      };
+      var timer = setTimeout(cleanup, delay + 450);
+      el.addEventListener('transitionend', onEnd);
+    }
     el.classList.add('is-revealed');
   }
 
