@@ -2,13 +2,19 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Prakorn Tuekkhaw — Founder, Tech Your Time</title>
 <meta name="description" content="Prakorn Tuekkhaw — Founder, Tech Your Time · สร้างซอฟต์แวร์ให้ธุรกิจไทย">
 <meta name="theme-color" content="#070b14">
 <meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Prakorn">
 <link rel="canonical" href="https://prakornthk.github.io/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Prakorn Tuekkhaw">
 <meta property="og:title" content="Prakorn Tuekkhaw — Founder, Tech Your Time">
@@ -143,7 +149,7 @@
   --font-name:'Space Grotesk','Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:#05080f}
 body{
   margin:0;
   min-height:100vh;
@@ -176,7 +182,7 @@ body::before{
   width:100%;
   max-width:600px;
   margin:0 auto;
-  padding:18px 22px 46px;
+  padding:calc(18px + env(safe-area-inset-top, 0px)) calc(22px + env(safe-area-inset-right, 0px)) calc(46px + env(safe-area-inset-bottom, 0px)) calc(22px + env(safe-area-inset-left, 0px));
 }
 .topbar{
   display:flex;
@@ -498,9 +504,63 @@ html.motion .actions[data-reveal],
 html.motion .group[data-reveal],
 html.motion .qr-block[data-reveal]{--reveal-dur:.3s}
 html.motion [data-reveal].is-revealed{opacity:1;transform:none}
+/* App launch veil — first entry per tab only, shown when JS adds html.launch.
+   Default is display:none so content is never hidden if JS fails or motion is reduced. */
+.launch-veil{display:none}
+html.launch .launch-veil{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:24px;
+  position:fixed;
+  inset:0;
+  z-index:99;
+  background:#05080f;
+  opacity:1;
+  transition:opacity .22s cubic-bezier(.22,1,.36,1);
+  -webkit-tap-highlight-color:transparent;
+  touch-action:none;
+  user-select:none;
+  -webkit-user-select:none;
+}
+html.launch.launch-out .launch-veil{opacity:0;pointer-events:none}
+.launch-mark{
+  position:relative;
+  display:grid;
+  place-items:center;
+  width:96px;
+  height:96px;
+  border-radius:50%;
+  border:1px solid rgba(212,175,106,.55);
+  background:radial-gradient(circle at 30% 25%, #1b2b47 0%, #0d1729 55%, #091120 100%);
+  box-shadow:0 0 0 5px rgba(212,175,106,.08), 0 0 44px rgba(212,175,106,.22), inset 0 1px 0 rgba(255,255,255,.08);
+  font-family:var(--font-display);
+  font-weight:600;
+  font-size:2.15rem;
+  letter-spacing:.05em;
+  padding-right:.05em;
+  color:var(--gold-hi);
+}
+.launch-mark::after{
+  content:"";
+  position:absolute;
+  inset:6px;
+  border-radius:50%;
+  border:1px solid rgba(212,175,106,.22);
+}
+.launch-name{
+  font-family:var(--font-name);
+  font-weight:700;
+  font-size:clamp(1.5rem,7vw,2rem);
+  line-height:1.05;
+  letter-spacing:-.01em;
+  color:var(--ink);
+}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   html.motion [data-reveal]{opacity:1!important;transform:none!important}
+  .launch-veil{display:none!important}
 }
 </style>
 <script>
@@ -511,8 +571,80 @@ html.motion [data-reveal].is-revealed{opacity:1;transform:none}
   root.classList.add('motion');
 })();
 </script>
+<script>
+/* Launch veil — first entry per tab only. Default state is content visible:
+   if storage is unavailable or JS fails, the veil never shows. */
+(function () {
+  var root = document.documentElement;
+  var KEY = 'pt.appLaunch.splashSeen';
+  var TARGET_MS = 1200; /* min ~0.9 s, target ~1.2 s once fonts + first frame are ready */
+  var MAX_MS = 1800;    /* hard max: never block the page past this */
+  var FADE_MS = 260;
+  var seen = false;
+  try { seen = sessionStorage.getItem(KEY) === '1'; } catch (e) { seen = true; }
+  if (seen) return;
+  try { sessionStorage.setItem(KEY, '1'); } catch (e) { return; }
+  var reduce = false;
+  try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  if (reduce) return;
+
+  var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
+  function elapsed() {
+    return ((window.performance && performance.now) ? performance.now() : Date.now()) - t0;
+  }
+  var dismissed = false;
+  var readyTimer = null;
+  var maxTimer = null;
+
+  function cleanup() {
+    root.classList.remove('launch', 'launch-out');
+    document.removeEventListener('keydown', onKey, true);
+    document.removeEventListener('click', onTap, true);
+  }
+  function dismiss() {
+    if (dismissed) return;
+    dismissed = true;
+    if (readyTimer) clearTimeout(readyTimer);
+    if (maxTimer) clearTimeout(maxTimer);
+    root.classList.add('launch-out');
+    setTimeout(cleanup, FADE_MS);
+  }
+  function onKey(e) {
+    if (e.key === 'Escape' || e.key === 'Esc' || e.keyCode === 27) dismiss();
+  }
+  function onTap() { dismiss(); }
+
+  maxTimer = setTimeout(dismiss, MAX_MS);
+  root.classList.add('launch');
+  document.addEventListener('keydown', onKey, true);
+  document.addEventListener('click', onTap, true);
+
+  var loaded = document.readyState === 'complete';
+  var fontsReady = !(document.fonts && document.fonts.ready && typeof document.fonts.ready.then === 'function');
+  function onReady() {
+    if (dismissed || readyTimer) return;
+    var wait = TARGET_MS - elapsed();
+    if (wait <= 0) { dismiss(); return; }
+    readyTimer = setTimeout(dismiss, wait);
+  }
+  function maybeReady() {
+    if (loaded && fontsReady) onReady();
+  }
+  if (fontsReady) {
+    maybeReady();
+  } else {
+    document.fonts.ready.then(function () { fontsReady = true; maybeReady(); }, function () { fontsReady = true; maybeReady(); });
+  }
+  if (loaded) maybeReady();
+  else window.addEventListener('load', function () { loaded = true; maybeReady(); });
+})();
+</script>
 </head>
 <body>
+<div class="launch-veil" aria-hidden="true">
+  <div class="launch-mark">PT</div>
+  <div class="launch-name">Prakorn Tuekkhaw</div>
+</div>
 <div class="page">
   <header class="topbar">
     <div class="lang-toggle" role="group" aria-label="Language / ภาษา">
