@@ -191,16 +191,36 @@ body::before{
   padding:2px 0 6px;
 }
 .lang-toggle{
+  position:relative;
   display:inline-flex;
-  gap:2px;
   padding:3px;
   border-radius:999px;
   border:1px solid var(--hairline);
   background:rgba(10,17,32,.62);
   -webkit-backdrop-filter:blur(8px);
   backdrop-filter:blur(8px);
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
 }
+.lang-pill{
+  position:absolute;
+  top:3px;
+  bottom:3px;
+  left:3px;
+  width:56px;
+  border-radius:999px;
+  background:linear-gradient(135deg,#ecd3a0 0%, #d4af6a 55%, #c19a57 100%);
+  box-shadow:0 2px 10px -4px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.45);
+  transform:translate3d(0,0,0);
+  transition:transform .22s cubic-bezier(.22,1,.36,1);
+  pointer-events:none;
+}
+html[lang="en"] .lang-pill{transform:translate3d(56px,0,0)}
 .lang-toggle button{
+  position:relative;
+  z-index:1;
+  flex:0 0 56px;
+  width:56px;
   appearance:none;
   border:0;
   background:transparent;
@@ -210,16 +230,21 @@ body::before{
   font-weight:600;
   letter-spacing:.12em;
   line-height:1;
-  padding:8px 14px;
+  padding:8px 0;
   border-radius:999px;
   cursor:pointer;
-  transition:background .2s ease, color .2s ease;
+  opacity:.86;
+  transition:opacity .15s linear;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
 }
 .lang-toggle button[aria-pressed="true"]{
-  background:linear-gradient(135deg,#ecd3a0 0%, #d4af6a 55%, #c19a57 100%);
   color:#14120c;
+  opacity:1;
 }
-.lang-toggle button:hover:not([aria-pressed="true"]){color:var(--ink)}
+@media (hover:hover){
+  .lang-toggle button:hover:not([aria-pressed="true"]){color:var(--ink);opacity:1}
+}
 .lang-toggle button:focus-visible{outline:2px solid var(--gold-hi);outline-offset:2px}
 
 .identity{
@@ -341,7 +366,9 @@ html[lang="th"] .tagline{
   letter-spacing:.01em;
   text-decoration:none;
   white-space:nowrap;
-  transition:transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .18s cubic-bezier(.22,1,.36,1);
 }
 .btn svg{width:18px;height:18px;flex:none}
 .btn-primary{
@@ -349,20 +376,17 @@ html[lang="th"] .tagline{
   background:linear-gradient(135deg,#edd5a4 0%, #d4af6a 45%, #bf9754 100%);
   box-shadow:0 10px 30px -10px rgba(212,175,106,.45), inset 0 1px 0 rgba(255,255,255,.45);
 }
-.btn-primary:hover{
-  transform:translateY(-1px);
-  box-shadow:0 14px 36px -10px rgba(212,175,106,.6), inset 0 1px 0 rgba(255,255,255,.45);
-}
 .btn-ghost{
   color:var(--ink);
   background:rgba(255,255,255,.04);
   border:1px solid rgba(212,175,106,.32);
 }
-.btn-ghost:hover{
-  transform:translateY(-1px);
-  border-color:rgba(212,175,106,.65);
-  background:rgba(212,175,106,.08);
+@media (hover:hover){
+  .btn:hover{transform:scale(1.02)}
+  .btn-primary:hover{box-shadow:0 14px 36px -10px rgba(212,175,106,.6), inset 0 1px 0 rgba(255,255,255,.45)}
+  .btn-ghost:hover{border-color:rgba(212,175,106,.65);background:rgba(212,175,106,.08)}
 }
+.btn:active,.btn.is-pressed{transform:scale(.97)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-offset:2px}
 .group{margin-bottom:30px}
 .section-label{
@@ -401,13 +425,20 @@ html[lang="th"] .section-label{letter-spacing:.12em;font-size:.74rem}
   color:inherit;
   background:linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.015));
   border:1px solid var(--hairline-soft);
-  transition:border-color .18s ease, background .18s ease, transform .18s ease;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .18s cubic-bezier(.22,1,.36,1);
 }
-.link:hover{
-  border-color:rgba(212,175,106,.45);
-  background:linear-gradient(180deg, rgba(212,175,106,.09), rgba(255,255,255,.02));
-  transform:translateY(-1px);
+@media (hover:hover){
+  .link:hover{
+    border-color:rgba(212,175,106,.45);
+    background:linear-gradient(180deg, rgba(212,175,106,.09), rgba(255,255,255,.02));
+    transform:translateY(-1px);
+  }
+  .link:hover .link-arrow{color:var(--gold);transform:translate(2px,-2px)}
 }
+.link:active,.link.is-pressed{transform:scale(.98)}
+.link:active .link-arrow,.link.is-pressed .link-arrow{color:var(--gold);transform:translate(3px,-3px)}
 .link-icon{
   display:grid;
   place-items:center;
@@ -445,20 +476,42 @@ html[lang="th"] .section-label{letter-spacing:.12em;font-size:.74rem}
   height:16px;
   flex:none;
   color:var(--muted-2);
-  transition:color .18s ease, transform .18s ease;
+  transition:transform .18s cubic-bezier(.22,1,.36,1);
 }
-.link:hover .link-arrow{color:var(--gold);transform:translate(1px,-1px)}
 .qr-block{
   margin:38px 0 0;
   padding-top:6px;
   text-align:center;
 }
 .qr-card{
+  position:relative;
   display:inline-flex;
   padding:12px;
   border-radius:18px;
   background:#ffffff;
   box-shadow:0 0 0 1px rgba(212,175,106,.4), 0 0 0 6px rgba(212,175,106,.07), 0 24px 50px -20px rgba(0,0,0,.8);
+}
+/* One-shot gold spotlight on the card frame only: sits behind the opaque white
+   card (z-index:-1 in the page stacking context), so it never covers QR modules
+   or the white quiet zone. Triggered once by JS when the QR block enters view. */
+.qr-card::before{
+  content:"";
+  position:absolute;
+  inset:-20px;
+  z-index:-1;
+  border-radius:30px;
+  background:radial-gradient(closest-side, rgba(236,211,160,.42) 0%, rgba(212,175,106,.22) 52%, rgba(212,175,106,0) 100%);
+  opacity:0;
+  transform:scale(.94);
+  pointer-events:none;
+}
+.qr-block.is-spot .qr-card::before{
+  animation:qr-spot 1.15s cubic-bezier(.22,1,.36,1) 1 both;
+}
+@keyframes qr-spot{
+  0%{opacity:0;transform:scale(.94)}
+  28%{opacity:1;transform:scale(1.02)}
+  100%{opacity:0;transform:scale(1.06)}
 }
 .qr-card svg{display:block;width:148px;height:148px;border-radius:6px}
 .qr-title{
@@ -493,6 +546,46 @@ html[lang="th"] .section-label{letter-spacing:.12em;font-size:.74rem}
   border-radius:50%;
   background:var(--gold-lo);
 }
+/* Contact confirmation toast — fixed overlay, so it never shifts layout.
+   Hidden by default; opacity + transform only. */
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:calc(24px + env(safe-area-inset-bottom, 0px));
+  z-index:40;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  max-width:calc(100vw - 32px);
+  padding:10px 16px 10px 12px;
+  border-radius:999px;
+  border:1px solid rgba(212,175,106,.42);
+  background:rgba(11,19,35,.94);
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:.82rem;
+  font-weight:600;
+  letter-spacing:.01em;
+  line-height:1.2;
+  white-space:nowrap;
+  box-shadow:0 14px 34px -14px rgba(0,0,0,.8), 0 0 24px -10px rgba(212,175,106,.5);
+  opacity:0;
+  transform:translate(-50%, 10px);
+  pointer-events:none;
+  transition:opacity .22s cubic-bezier(.22,1,.36,1), transform .22s cubic-bezier(.22,1,.36,1);
+}
+.toast.is-visible{opacity:1;transform:translate(-50%, 0)}
+.toast-icon{
+  display:grid;
+  place-items:center;
+  width:20px;
+  height:20px;
+  flex:none;
+  border-radius:50%;
+  color:#14120c;
+  background:linear-gradient(135deg,#ecd3a0 0%, #d4af6a 100%);
+}
+.toast-icon svg{display:block;width:12px;height:12px}
 /* Motion — shared vocabulary: easing cubic-bezier(.22,1,.36,1), 260–300 ms, 50 ms stagger.
    Progressive enhancement: hidden start states apply only once JS adds html.motion. */
 html.motion [data-reveal]{
@@ -504,6 +597,9 @@ html.motion .actions[data-reveal],
 html.motion .group[data-reveal],
 html.motion .qr-block[data-reveal]{--reveal-dur:.3s}
 html.motion [data-reveal].is-revealed{opacity:1;transform:none}
+/* Language label crossfade — 75 ms out + 75 ms in ≈ 150 ms total; opacity only. */
+html.lang-anim [data-th][data-en]{transition:opacity .075s linear}
+html.lang-swap [data-th][data-en]{opacity:0}
 /* App launch veil — first entry per tab only, shown when JS adds html.launch.
    Default is display:none so content is never hidden if JS fails or motion is reduced. */
 .launch-veil{display:none}
@@ -569,6 +665,14 @@ html.launch.launch-out .launch-veil{opacity:0;pointer-events:none}
   if (typeof window.IntersectionObserver !== 'function') return;
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   root.classList.add('motion');
+})();
+</script>
+<script>
+/* Restore a saved language before first paint so the toggle pill starts settled. */
+(function () {
+  try {
+    if (localStorage.getItem('pt-lang') === 'en') { document.documentElement.lang = 'en'; }
+  } catch (e) {}
 })();
 </script>
 <script>
@@ -648,6 +752,7 @@ html.launch.launch-out .launch-veil{opacity:0;pointer-events:none}
 <div class="page">
   <header class="topbar">
     <div class="lang-toggle" role="group" aria-label="Language / ภาษา">
+      <span class="lang-pill" aria-hidden="true"></span>
       <button type="button" data-lang="th" aria-pressed="true">ไทย</button>
       <button type="button" data-lang="en" aria-pressed="false">EN</button>
     </div>
@@ -748,36 +853,149 @@ html.launch.launch-out .launch-veil{opacity:0;pointer-events:none}
   </footer>
 </div>
 
+<div class="toast" id="contact-toast" role="status" aria-live="polite" aria-atomic="true" data-toast-th="บันทึกแล้ว" data-toast-en="Saved">
+  <span class="toast-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+  <span class="toast-text"></span>
+</div>
+
 <script>
 (function () {
   var root = document.documentElement;
   var buttons = document.querySelectorAll('.lang-toggle [data-lang]');
   var nodes = document.querySelectorAll('[data-th][data-en]');
   var desc = document.querySelector('meta[name="description"]');
+  var toast = document.getElementById('contact-toast');
+  var toastText = toast ? toast.querySelector('.toast-text') : null;
   var descriptions = {
     th: 'Prakorn Tuekkhaw — Founder, Tech Your Time · สร้างซอฟต์แวร์ให้ธุรกิจไทย',
     en: 'Prakorn Tuekkhaw — Founder, Tech Your Time · Building software for Thai businesses'
   };
-  function setLang(lang) {
-    lang = lang === 'en' ? 'en' : 'th';
-    root.lang = lang;
+  var FADE_MS = 75; /* 75 ms out + 75 ms in ≈ 150 ms label crossfade */
+  var swapTimer = null;
+  var settleTimer = null;
+  function prefersReduced() {
+    try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+    catch (e) { return false; }
+  }
+  function writeText(lang) {
     for (var i = 0; i < nodes.length; i++) {
       nodes[i].textContent = nodes[i].getAttribute('data-' + lang);
     }
+    if (desc) { desc.setAttribute('content', descriptions[lang]); }
+    if (toast && toastText && toastText.textContent) {
+      toastText.textContent = toast.getAttribute('data-toast-' + lang) || '';
+    }
+  }
+  function setLang(lang, animate) {
+    lang = lang === 'en' ? 'en' : 'th';
+    if (swapTimer) { clearTimeout(swapTimer); swapTimer = null; }
+    if (settleTimer) { clearTimeout(settleTimer); settleTimer = null; }
+    root.lang = lang;
     for (var j = 0; j < buttons.length; j++) {
       buttons[j].setAttribute('aria-pressed', String(buttons[j].getAttribute('data-lang') === lang));
     }
-    if (desc) { desc.setAttribute('content', descriptions[lang]); }
     try { localStorage.setItem('pt-lang', lang); } catch (e) {}
+    if (!animate || prefersReduced()) {
+      root.classList.remove('lang-anim', 'lang-swap');
+      writeText(lang);
+      return;
+    }
+    root.classList.add('lang-anim', 'lang-swap');
+    swapTimer = setTimeout(function () {
+      swapTimer = null;
+      writeText(lang);
+      root.classList.remove('lang-swap');
+      settleTimer = setTimeout(function () {
+        settleTimer = null;
+        root.classList.remove('lang-anim');
+      }, FADE_MS);
+    }, FADE_MS);
   }
   for (var k = 0; k < buttons.length; k++) {
     buttons[k].addEventListener('click', function () {
-      setLang(this.getAttribute('data-lang'));
+      var next = this.getAttribute('data-lang');
+      if (next !== 'th' && next !== 'en') return;
+      if (next === root.lang) return;
+      setLang(next, true);
     });
   }
   try {
-    if (localStorage.getItem('pt-lang') === 'en') { setLang('en'); }
+    if (localStorage.getItem('pt-lang') === 'en') { setLang('en', false); }
   } catch (e) {}
+})();
+</script>
+<script>
+/* Micro-interactions — touch press states, contact toast, one-shot QR spotlight. */
+(function () {
+  var root = document.documentElement;
+  function prefersReduced() {
+    try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+    catch (e) { return false; }
+  }
+  /* Touch press state: :active on touch is late/unreliable (and needs a touch
+     listener on iOS Safari), so mirror it with a class for the touch duration. */
+  var pressEl = null;
+  var pressStart = null;
+  var PRESS_SLOP = 10;
+  function clearPress() {
+    if (pressEl) pressEl.classList.remove('is-pressed');
+    pressEl = null;
+    pressStart = null;
+  }
+  document.addEventListener('touchstart', function (e) {
+    if (!e.touches || e.touches.length !== 1) { clearPress(); return; }
+    var target = e.target;
+    var el = target && target.closest ? target.closest('.btn, .link') : null;
+    if (!el) return;
+    pressEl = el;
+    pressStart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+    el.classList.add('is-pressed');
+  }, { passive: true });
+  document.addEventListener('touchmove', function (e) {
+    if (!pressEl || !e.touches || !e.touches.length) return;
+    var dx = e.touches[0].clientX - pressStart.x;
+    var dy = e.touches[0].clientY - pressStart.y;
+    if (dx * dx + dy * dy > PRESS_SLOP * PRESS_SLOP) clearPress();
+  }, { passive: true });
+  document.addEventListener('touchend', clearPress, { passive: true });
+  document.addEventListener('touchcancel', clearPress, { passive: true });
+
+  var toast = document.getElementById('contact-toast');
+  var toastText = toast ? toast.querySelector('.toast-text') : null;
+  var TOAST_MS = 2400;
+  var toastTimer = null;
+  var toastClearTimer = null;
+  function showToast() {
+    if (!toast || !toastText) return;
+    if (toastTimer) { clearTimeout(toastTimer); toastTimer = null; }
+    if (toastClearTimer) { clearTimeout(toastClearTimer); toastClearTimer = null; }
+    var lang = root.lang === 'en' ? 'en' : 'th';
+    toastText.textContent = toast.getAttribute('data-toast-' + lang) || '';
+    toast.classList.add('is-visible');
+    toastTimer = setTimeout(function () {
+      toastTimer = null;
+      toast.classList.remove('is-visible');
+      toastClearTimer = setTimeout(function () {
+        toastClearTimer = null;
+        toastText.textContent = '';
+      }, prefersReduced() ? 0 : 260);
+    }, TOAST_MS);
+  }
+  var contactLink = document.querySelector('.actions .btn-primary[download]');
+  if (contactLink) { contactLink.addEventListener('click', showToast); }
+
+  if (typeof window.IntersectionObserver !== 'function' || prefersReduced()) return;
+  var qrBlock = document.querySelector('.qr-block');
+  if (!qrBlock) return;
+  var qrObserver = new IntersectionObserver(function (entries) {
+    for (var i = 0; i < entries.length; i++) {
+      if (!entries[i].isIntersecting) continue;
+      qrBlock.classList.add('is-spot');
+      qrObserver.disconnect();
+      break;
+    }
+  }, { threshold: 0.35 });
+  qrObserver.observe(qrBlock);
 })();
 </script>
 <script>
